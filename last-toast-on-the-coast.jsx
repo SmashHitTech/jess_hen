@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
+const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
 // ═══════════════════════════════════════════════════════════════════
 //  LAST TOAST ON THE COAST — Jess's Hen Party
@@ -6,6 +6,21 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from "react"
 //  Navy / brass / seafoam / sand — genuinely nautical
 //  Shared persistent state via window.storage
 // ═══════════════════════════════════════════════════════════════════
+
+if (!window.storage) {
+  window.storage = {
+    async get(key) {
+      const value = window.localStorage.getItem(key);
+      return value === null ? null : { value };
+    },
+    async set(key, value) {
+      window.localStorage.setItem(key, value);
+    },
+    async delete(key) {
+      window.localStorage.removeItem(key);
+    },
+  };
+}
 
 // ─── REGISTRIES ────────────────────────────────────────────────────
 class PlayerRegistry {
@@ -871,4 +886,8 @@ tr.hm .mc{color:var(--sand)} tr.nm td{opacity:.5}
 .foot-anchor{opacity:.18;margin-bottom:4px}
 `;
 
-export default App;
+const rootEl = document.getElementById("root");
+if (rootEl) {
+  const root = ReactDOM.createRoot(rootEl);
+  root.render(<App />);
+}
